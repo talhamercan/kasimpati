@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💐 Senin İçin Özel Kasımpatı Demeti</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    h1 {
+      color: white;
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(255,182,193,0.5), 2px 2px 10px rgba(0,0,0,0.3);
+      animation: fadeInDown 1s ease-out;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .message {
+      color: rgba(255,255,255,0.95);
+      font-size: 1.4em;
+      margin-bottom: 40px;
+      font-style: italic;
+      animation: fadeIn 1.5s ease-out 0.5s both;
+    }
+
+    .bouquet-container {
+      position: relative;
+      display: inline-block;
+      animation: bouquetEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+    }
+
+    .bouquet-wrapper {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 50px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 0 80px rgba(255,182,193,0.1);
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    canvas {
+      display: block;
+      max-width: 700px;
+      height: auto;
+      border-radius: 15px;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      opacity: 0;
+      animation: floatHeart 5s ease-in infinite;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleAnim 1s ease-out forwards;
+    }
+
+    .controls {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeIn 2s ease-out 1s both;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      font-size: 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-weight: 600;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bouquetEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(100px) rotate(-15deg);
+      }
+      60% {
+        transform: scale(1.05) translateY(-10px) rotate(5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0);
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5) rotate(0deg);
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-1000px) scale(1.2) rotate(360deg);
+      }
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 1;
+        transform: scale(0) translateY(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.5) translateY(-50px);
+      }
+    }
+
+    .footer-note {
+      color: rgba(255,255,255,0.8);
+      margin-top: 30px;
+      font-size: 14px;
+      animation: fadeIn 2.5s ease-out 1.5s both;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  
+  <div class="container">
+    <h1>💐 Senin İçin Özel Kasımpatı Demeti 💐</h1>
+    <p class="message">Sevgiyle hazırlandı...</p>
+    
+    <div class="bouquet-container">
+      <div class="bouquet-wrapper">
+        <canvas id="bouquetCanvas" width="800" height="900"></canvas>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="regenerateBouquet()">🎲 Yeni Demet</button>
+      <button onclick="downloadBouquet()">💾 İndir</button>
+      <button onclick="createHeartBurst()">💕 Kalp Patlaması</button>
+    </div>
+
+    <p class="footer-note">Tüm sevgimle... 💝</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('bouquetCanvas');
+    const ctx = canvas.getContext('2d');
+    const heartsContainer = document.getElementById('hearts');
+
+    // HD kasımpatı çizimi - daha net ve detaylı
+    function drawPetal(x, y, rotation, length, width, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      
+      // Çok katmanlı gradient - daha gerçekçi
+      const gradient = ctx.createLinearGradient(0, 0, 0, -length);
+      gradient.addColorStop(0, adjustBrightness(color, 20));
+      gradient.addColorStop(0.3, color);
+      gradient.addColorStop(0.7, adjustBrightness(color, -10));
+      gradient.addColorStop(1, adjustBrightness(color, -35));
+      
+      // Ana petal şekli - daha pürüzsüz
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(
+        -width, -length * 0.3,
+        -width * 0.8, -length * 0.7,
+        0, -length
+      );
+      ctx.bezierCurveTo(
+        width * 0.8, -length * 0.7,
+        width, -length * 0.3,
+        0, 0
+      );
+      ctx.closePath();
+      ctx.fill();
+      
+      // Petal gölgesi - derinlik
+      ctx.shadowColor = 'rgba(0,0,0,0.3)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetX = 2;
+      ctx.shadowOffsetY = 2;
+      
+      // Petal kenarı highlight
+      ctx.strokeStyle = adjustBrightness(color, 40);
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(
+        -width * 0.7, -length * 0.3,
+        -width * 0.6, -length * 0.7,
+        0, -length
+      );
+      ctx.stroke();
+      
+      ctx.globalAlpha = 1;
+      ctx.shadowColor = 'transparent';
+      
+      // Merkez damar
+      ctx.strokeStyle = adjustBrightness(color, -50);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -length * 0.9);
+      ctx.stroke();
+      
+      ctx.restore();
+    }
+
+    function drawChrysanthemum(x, y, size, baseColor, petalCount = 50) {
+      const layers = 5; // Daha fazla katman = daha dolgun çiçek
+      
+      // Çiçek gölgesi
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetX = 5;
+      ctx.shadowOffsetY = 5;
+      
+      // Katmanları arka plandan öne çiz
+      for (let layer = layers; layer > 0; layer--) {
+        const layerSize = size * (layer / layers) * 1.1;
+        const layerPetals = Math.floor(petalCount * (0.7 + (layer / layers) * 0.3));
+        const layerColor = adjustBrightness(baseColor, (layers - layer) * 8 - 15);
+        
+        for (let i = 0; i < layerPetals; i++) {
+          const angle = (Math.PI * 2 / layerPetals) * i + (Math.random() - 0.5) * 0.08;
+          const petalLength = layerSize * (0.7 + Math.random() * 0.15);
+          const petalWidth = layerSize * (0.18 + Math.random() * 0.05);
+          
+          drawPetal(x, y, angle, petalLength, petalWidth, layerColor);
+        }
+      }
+      
+      ctx.shadowColor = 'transparent';
+      
+      // Ultra detaylı merkez
+      const centerSize = size * 0.22;
+      
+      // Merkez gradient - 3D efekt
+      const centerGradient = ctx.createRadialGradient(x - centerSize * 0.2, y - centerSize * 0.2, 0, x, y, centerSize);
+      centerGradient.addColorStop(0, '#A0522D');
+      centerGradient.addColorStop(0.3, '#8B4513');
+      centerGradient.addColorStop(0.7, '#654321');
+      centerGradient.addColorStop(1, '#3E2723');
+      
+      ctx.fillStyle = centerGradient;
+      ctx.beginPath();
+      ctx.arc(x, y, centerSize, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Merkez kenar highlight
+      ctx.strokeStyle = adjustBrightness(baseColor, -30);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, centerSize, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      // Sarı polen detayları - daha çok ve detaylı
+      const pollenRings = 3;
+      for (let ring = 0; ring < pollenRings; ring++) {
+        const pollenCount = 12 + ring * 6;
+        const ringRadius = centerSize * (0.3 + ring * 0.25);
+        
+        for (let i = 0; i < pollenCount; i++) {
+          const angle = (Math.PI * 2 / pollenCount) * i + ring * 0.2;
+          const r = ringRadius;
+          const dx = Math.cos(angle) * r;
+          const dy = Math.sin(angle) * r;
+          
+          // Polen gölgesi
+          ctx.shadowColor = 'rgba(0,0,0,0.3)';
+          ctx.shadowBlur = 3;
+          
+          const gradient = ctx.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, 2);
+          gradient.addColorStop(0, '#FFD700');
+          gradient.addColorStop(0.5, '#FFA500');
+          gradient.addColorStop(1, '#FF8C00');
+          
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(x + dx, y + dy, 2.5 - ring * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+          
+          // Highlight
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+          ctx.beginPath();
+          ctx.arc(x + dx - 0.5, y + dy - 0.5, 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      
+      ctx.shadowColor = 'transparent';
+    }
+
+    function drawStem(x1, y1, x2, y2, thickness = 8) {
+      const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+      gradient.addColorStop(0, '#4CAF50');
+      gradient.addColorStop(0.5, '#388E3C');
+      gradient.addColorStop(1, '#2E7D32');
+      
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = thickness;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      
+      const cp1x = x1 + (x2 - x1) * 0.3;
+      const cp1y = y1 + (y2 - y1) * 0.5;
+      const cp2x = x1 + (x2 - x1) * 0.7;
+      const cp2y = y1 + (y2 - y1) * 0.7;
+      
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x2, y2);
+      ctx.stroke();
+    }
+
+    function drawLeaf(x, y, size, rotation) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      
+      const gradient = ctx.createLinearGradient(-size/2, 0, size/2, 0);
+      gradient.addColorStop(0, '#4CAF50');
+      gradient.addColorStop(0.5, '#66BB6A');
+      gradient.addColorStop(1, '#4CAF50');
+      
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size, size * 0.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.strokeStyle = '#2E7D32';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, -size * 0.4);
+      ctx.lineTo(0, size * 0.4);
+      ctx.stroke();
+      
+      ctx.restore();
+    }
+
+    function drawWrappingPaper(x, y, width, height) {
+      // Paper
+      const paperGradient = ctx.createLinearGradient(x, y, x, y + height);
+      paperGradient.addColorStop(0, '#FFF9E6');
+      paperGradient.addColorStop(1, '#F5E6D3');
+      
+      ctx.fillStyle = paperGradient;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - width * 0.3, y + height * 0.5);
+      ctx.lineTo(x, y + height);
+      ctx.lineTo(x + width * 0.3, y + height * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      
+      // Ribbon
+      const ribbonY = y + height * 0.7;
+      ctx.fillStyle = '#FF1744';
+      ctx.fillRect(x - width * 0.35, ribbonY - 15, width * 0.7, 30);
+      
+      // Bow
+      ctx.fillStyle = '#FF1744';
+      ctx.beginPath();
+      ctx.arc(x - 30, ribbonY, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 30, ribbonY, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, ribbonY, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function adjustBrightness(color, percent) {
+      const num = parseInt(color.replace("#",""), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = (num >> 16) + amt;
+      const G = (num >> 8 & 0x00FF) + amt;
+      const B = (num & 0x0000FF) + amt;
+      return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 +
+        (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255))
+        .toString(16).slice(1);
+    }
+
+    function drawBouquet() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      const centerX = 400;
+      const centerY = 500;
+      
+      // Background glow
+      const glow = ctx.createRadialGradient(centerX, centerY - 100, 0, centerX, centerY - 100, 300);
+      glow.addColorStop(0, 'rgba(255, 255, 255, 0.1)');
+      glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // Wrapping paper
+      drawWrappingPaper(centerX, centerY + 100, 150, 200);
+      
+      // Stems - daha büyük çiçekler
+      const flowers = [
+        { x: centerX, y: centerY - 200, size: 95, color: '#FF1493' },
+        { x: centerX - 110, y: centerY - 140, size: 80, color: '#FF69B4' },
+        { x: centerX + 100, y: centerY - 160, size: 88, color: '#FF1493' },
+        { x: centerX - 70, y: centerY - 250, size: 75, color: '#FFB6C1' },
+        { x: centerX + 60, y: centerY - 270, size: 78, color: '#FF69B4' },
+        { x: centerX - 160, y: centerY - 80, size: 68, color: '#FFC0CB' },
+        { x: centerX + 150, y: centerY - 90, size: 72, color: '#FF1493' },
+        { x: centerX - 30, y: centerY - 300, size: 70, color: '#FF69B4' },
+        { x: centerX + 25, y: centerY - 310, size: 65, color: '#FFB6C1' }
+      ];
+      
+      flowers.forEach(flower => {
+        drawStem(flower.x, flower.y + flower.size * 0.8, centerX + (Math.random() - 0.5) * 40, centerY + 200, 6);
+      });
+      
+      // Leaves
+      for (let i = 0; i < 8; i++) {
+        const leafX = centerX + (Math.random() - 0.5) * 160;
+        const leafY = centerY + 80 + Math.random() * 100;
+        drawLeaf(leafX, leafY, 20 + Math.random() * 15, Math.random() * Math.PI * 2);
+      }
+      
+      // Flowers - HD çizim
+      flowers.forEach(flower => {
+        drawChrysanthemum(flower.x, flower.y, flower.size, flower.color, 45 + Math.floor(Math.random() * 15));
+      });
+      
+      // Add sparkles
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => createSparkle(), i * 100);
+      }
+    }
+
+    function regenerateBouquet() {
+      drawBouquet();
+      createHeartBurst();
+    }
+
+    function downloadBouquet() {
+      const link = document.createElement('a');
+      link.download = 'kasimpati-demeti.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💕', '💖', '💗', '💝', '💘', '❤️'][Math.floor(Math.random() * 6)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heartsContainer.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    function createHeartBurst() {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => createHeart(), i * 100);
+      }
+    }
+
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = (200 + Math.random() * 200) + 'px';
+      sparkle.style.top = (100 + Math.random() * 300) + 'px';
+      document.querySelector('.bouquet-wrapper').appendChild(sparkle);
+      
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    // Initial draw and hearts
+    drawBouquet();
+    setInterval(createHeart, 1000);
+    
+    // Initial heart burst
+    setTimeout(() => createHeartBurst(), 1000);
+  </script>
+</body>
+</html>
